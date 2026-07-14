@@ -216,3 +216,21 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# --- Runtime-generated data (gitignored entirely) ---
+data/
+
+# --- Env & secrets ---
+.env
+token.pickle
+client_secret.json
+
+# --- Logs ---
+logs/
+
+# --- Python ---
+__pycache__/
+*.pyc
+venv/
+.venv/
+myenv/

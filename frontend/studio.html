@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Studio — Agentic Content Pipeline</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <span class="mark">STUDIO</span>
+    <div>
+      <h1>AGENTIC CONTENT STUDIO</h1>
+    </div>
+  </div>
+  <div class="thread-badge" id="threadBadge">
+    <span class="dot"></span>
+    <span id="threadBadgeText">no active run</span>
+  </div>
+</header>
+
+<div class="layout">
+
+  <div class="rail-col">
+    <div class="rail" id="rail">
+      <div class="rail-eyebrow">Signal Chain</div>
+      <!-- nodes injected by JS -->
+    </div>
+  </div>
+
+  <div class="main-col">
+
+    <div class="top-row">
+      <!-- CONSOLE -->
+      <section class="panel" id="consolePanel">
+        <p class="panel-title">Console</p>
+        <h2 class="hero">Start a new run</h2>
+        <p class="lede">Give it a topic and a target length. The pipeline plans, researches, scripts, and builds the video autonomously — it'll pause twice for your review.</p>
+
+        <div class="field">
+          <label>Topic</label>
+          <input type="text" id="topicInput" placeholder="How do octopuses have three hearts?">
+        </div>
+        <div class="row">
+          <div class="field">
+            <label>Duration (seconds)</label>
+            <input type="number" id="durationInput" value="60" min="10" max="600">
+          </div>
+          <div class="field">
+            <label>Orientation</label>
+            <div class="btn-row" style="margin-top:0;" id="orientationToggle">
+              <button type="button" class="ghost orientation-btn active" data-value="landscape">▭ Landscape</button>
+              <button type="button" class="ghost orientation-btn" data-value="portrait">▯ Portrait</button>
+            </div>
+          </div>
+        </div>
+        <div class="btn-row">
+          <button class="primary" id="generateBtn">▶ Generate</button>
+          <button class="ghost hidden" id="resetBtn">↺ Start over</button>
+        </div>
+        <div class="status-line" id="consoleStatus"></div>
+      </section>
+
+      <!-- HISTORY -->
+      <section class="panel" id="historyPanel">
+        <p class="panel-title">History</p>
+        <div class="history-list" id="historyList">
+          <div class="line empty">no runs yet</div>
+        </div>
+      </section>
+    </div>
+
+    <!-- LOG -->
+    <section class="panel hidden" id="logPanel">
+      <p class="panel-title">Live Log</p>
+      <div class="terminal" id="terminal">
+        <div class="line empty">waiting for run to start…</div>
+      </div>
+    </section>
+
+    <div class="progress-wrap hidden" id="videoProgress">
+      <div class="progress-label" id="videoProgressLabel">Rendering video…</div>
+      <div class="progress-track"><div class="progress-fill" id="videoProgressFill"></div></div>
+    </div>
+
+    <!-- SCRIPT REVIEW -->
+    <section class="panel hidden" id="scriptReviewPanel">
+      <p class="panel-title">Checkpoint · Script Review</p>
+      <h2 class="hero">Read it over</h2>
+      <p class="lede">Approve to move into scene planning, visuals, and narration — or send it back for another pass.</p>
+      <div class="script-box" id="scriptText"></div>
+      <div class="btn-row">
+        <button class="teal" id="scriptApproveBtn">✓ Approve</button>
+        <button class="ghost" id="scriptRegenBtn">↻ Regenerate</button>
+        <button class="danger" id="scriptEndBtn">✕ End run</button>
+      </div>
+      <div class="status-line" id="scriptStatus"></div>
+    </section>
+
+    <!-- FINAL REVIEW -->
+    <section class="panel hidden" id="finalReviewPanel">
+      <p class="panel-title">Checkpoint · Final Review</p>
+      <h2 class="hero">Ready to publish?</h2>
+      <p class="lede">Video, thumbnail, and metadata are assembled. Approve to finish, regenerate any piece, or edit metadata by hand.</p>
+
+      <div class="media-grid">
+        <div class="frame"><span>Video</span><video id="finalVideo" controls></video></div>
+        <div class="frame"><span>Thumbnail</span><img id="finalThumb" alt="thumbnail"></div>
+      </div>
+
+      <div class="field">
+        <label>Title</label>
+        <input type="text" id="metaTitle">
+      </div>
+      <div class="field">
+        <label>Description</label>
+        <textarea id="metaDesc" rows="3"></textarea>
+      </div>
+      <div class="field">
+        <label>Tags</label>
+        <input type="text" id="metaTags" placeholder="comma, separated, tags">
+      </div>
+      <button class="ghost" id="saveMetaBtn">Save metadata edits</button>
+
+      <div class="btn-row">
+        <button class="teal" id="finalApproveBtn">✓ Approve</button>
+        <button class="ghost" id="finalRegenBtn">↻ Regenerate scenes</button>
+        <button class="ghost" id="regenThumbBtn">↻ Regenerate thumbnail</button>
+        <button class="ghost" id="regenMetaBtn">↻ Regenerate metadata</button>
+        <button class="danger" id="finalEndBtn">✕ End run</button>
+      </div>
+      <div class="status-line" id="finalStatus"></div>
+    </section>
+
+    <!-- OUTPUT -->
+    <section class="panel hidden" id="outputPanel">
+      <p class="panel-title">Output</p>
+      <h2 class="hero" id="outputTitle">Run complete</h2>
+      <div class="media-grid">
+        <div class="frame"><span>Video</span><video id="outVideo" controls></video></div>
+        <div class="frame"><span>Thumbnail</span><img id="outThumb" alt="thumbnail"></div>
+      </div>
+      <div id="outMetaTags"></div>
+      <div class="btn-row">
+        <button class="primary" id="uploadBtn">▲ Upload to YouTube</button>
+        <button class="ghost" id="downloadBtn">⬇ Download .zip</button>
+      </div>
+      <div class="status-line" id="outputStatus"></div>
+    </section>
+
+  </div>
+</div>
+
+<script src="/static/script.js"></script>
+
+</body>
+</html>
