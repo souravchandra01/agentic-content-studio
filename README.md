@@ -33,7 +33,16 @@
 
 ## 📹 Live Demo
 
-**🎥 Coming soon**
+**🎥 [Watch on YouTube](https://youtu.be/UoP5cZwNyfY)** *(4:35 minutes)*
+
+[![Agentic Content Studio Demo](https://img.youtube.com/vi/UoP5cZwNyfY/maxresdefault.jpg)](https://youtu.be/UoP5cZwNyfY)
+
+**Demo Highlights:**
+- ✅ Multi-agent pipeline with LangGraph orchestration
+- ✅ Human-in-the-loop script and final video approval
+- ✅ Real-time progress streaming via Server-Sent Events
+- ✅ LangSmith tracing across every agent and tool call
+- ✅ Automated YouTube publishing with OAuth2
 
 ---
 
